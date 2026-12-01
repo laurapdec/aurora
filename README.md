@@ -1,7 +1,7 @@
 # Battery Dispatch Model
 
 Python package that decides when a battery should charge and discharge in two
-electricity markets to maximise profit, using the 2018-2020 price data provided.
+electricity markets to maximise profit, using the price data provided.
 
 ## Approach
 
@@ -10,9 +10,9 @@ solver. Time is split into half hours. Market 1 can change every half hour, whil
 Market 2 position is fixed for the whole hour. The total charge or discharge across
 both markets can't go above the battery's power limit, and a binary variable stops
 it from charging and discharging at the same time. I track the state of charge
-every half hour, including efficiency losses, so the same energy can't be sold
-twice. To keep the run time low I solve one week at a time and pass the final state
-of charge to the next week, so the full three years run in about 2 minutes.
+every half hour, including efficiency losses. To keep the run time low I solve one week
+at a time and pass the final state of charge to the next week, so the full three years 
+run in about 2 minutes.
 
 ## Setup
 
